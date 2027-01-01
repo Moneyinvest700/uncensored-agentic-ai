@@ -1,0 +1,18 @@
+# secrets — never commit
+api_key.txt
+*_key.txt
+key.txt
+secret.txt
+.env
+.env.*
+.bridge_token
+bridge_token*
+memory.db
+memory.db-*
+sessions.json
+briefs.json
+direct-paused.json
+direct-audit.log
+pclog/
+node_modules/
+*.bak*
