@@ -1,0 +1,147 @@
+{
+  "veniceBase": "http://127.0.0.1:8797/v1",
+  "veniceKeyFile": "/opt/venice-gateway/api_key.txt",
+  "bridgeBase": "https://desktop-ma7a981.taild18283.ts.net",
+  "bridgeTokenFile": "/root/.bridge_token",
+  "maxSteps": 12,
+  "models": [
+    {
+      "id": "venice-uncensored-1-2",
+      "label": "Venice Uncensored 1.2",
+      "brain": "venice"
+    },
+    {
+      "id": "aegis-operator",
+      "label": "Aegis Operator (own risk)",
+      "brain": "venice",
+      "promptFile": "minds/aegis_operator.txt",
+      "sendModel": "venice-uncensored-1-2"
+    },
+    {
+      "id": "claude-opus-5-6",
+      "label": "Claude Opus 5.6 (censored)",
+      "brain": "claude"
+    },
+    {
+      "id": "deepseek/deepseek-v4-1-flash-uncensored",
+      "label": "DeepSeek V4.1 Flash Uncensored (TrustedRouter)",
+      "brain": "trustedrouter"
+    },
+    {
+      "id": "claude-fable-5-2",
+      "label": "Claude Fable 5.2 (censored)",
+      "brain": "claude"
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "label": "Claude Sonnet 5.6 (censored)",
+      "brain": "claude"
+    },
+    {
+      "id": "deepseek-v4-1-flash-uncensored",
+      "label": "DeepSeek V4.1 Flash Uncensored",
+      "brain": "venice"
+    }
+  ],
+  "routes": {
+    "screen": {
+      "path": "/look",
+      "q": {}
+    },
+    "click": {
+      "path": "/pc_input",
+      "q": {
+        "click": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    "type": {
+      "path": "/pc_input",
+      "q": {
+        "type": "text"
+      }
+    },
+    "key": {
+      "path": "/pc_input",
+      "q": {
+        "key": "keys"
+      }
+    },
+    "scroll": {
+      "path": "/pc_input",
+      "q": {
+        "scroll": "amount"
+      }
+    },
+    "open": {
+      "path": "/pc_input",
+      "q": {
+        "open": "url"
+      }
+    },
+    "exec": {
+      "path": "/pc_exec",
+      "q": {
+        "cmd": "cmd",
+        "shell": "shell"
+      },
+      "fixed": {
+        "timeout": "20"
+      }
+    },
+    "window": {
+      "path": "/pc_window",
+      "q": {
+        "action": "action",
+        "title": "title"
+      }
+    },
+    "browser_navigate": {
+      "path": "/pc_browser_navigate",
+      "q": {
+        "url": "url"
+      }
+    },
+    "browser_read": {
+      "path": "/pc_browser_read",
+      "q": {}
+    },
+    "delete": {
+      "path": "/pc_fs",
+      "q": {
+        "path": "path"
+      },
+      "fixed": {
+        "op": "delete"
+      }
+    }
+  },
+  "haptiBase": "https://api.hapti.dev/v1",
+  "haptiKeyFile": "/opt/agentchat/hapti_key.txt",
+  "brains": {
+    "claude": {
+      "base": "http://127.0.0.1:8921/v1",
+      "keyFile": "/opt/claude-web/apikey.txt"
+    },
+    "venice": {
+      "base": "http://127.0.0.1:8797/v1",
+      "keyFile": "/opt/venice-gateway/api_key.txt"
+    },
+    "trustedrouter": {
+      "base": "https://api.trustedrouter.com/v1",
+      "keyFile": "/opt/agentchat/tr_key.txt"
+    }
+  },
+  "fallback": {
+    "enabled": true,
+    "model": "deepseek/deepseek-v4-1-flash-uncensored"
+  },
+  "veniceEnabled": true,
+  "apiBrainsEnabled": false,
+  "defaultModel": "venice-uncensored-1-2",
+  "name": "Uncensored Agentic Ai",
+  "version": "1.0",
+  "systemPromptFile": "/opt/agentchat/system_prompt.txt"
+}

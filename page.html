@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="robots" content="noindex, nofollow">
+<title>Uncensored Agentic Ai</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0f1115;
+    --panel: #171b22;
+    --line: #262c36;
+    --text: #e6ebf2;
+    --muted: #8b98ab;
+    --accent: #f2743a;
+    --ok: #4ade80;
+    --bad: #f87171;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
+  }
+  header {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-top)) 12px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    border-bottom: 1px solid var(--line); background: var(--bg);
+  }
+  header .brand { font-weight: 700; font-size: 14px; letter-spacing: .1px; margin-right: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 42vw; }
+  button {
+    font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 11px 13px; min-height: 44px; cursor: pointer;
+  }
+  button:active { background: #202632; }
+  .selwrap { position: relative; flex: 1 1 auto; min-width: 0; }
+  #mbtn { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 14px; }
+  #mbtn span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menu {
+    position: absolute; top: calc(100% + 6px); left: 0; right: 0; min-width: 240px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 6px;
+    box-shadow: 0 16px 40px rgba(0,0,0,.6); z-index: 60;
+  }
+  .menu .row {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    border: 0; background: transparent; padding: 12px; border-radius: 9px; text-align: left; min-height: 44px;
+  }
+  .menu .row.active { background: #242933; }
+  .menu .row .tick { color: var(--accent); font-weight: 700; }
+
+  /* PC screen */
+  #screenWrap {
+    flex: 0 0 auto; position: relative; background: #000; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  #screen { display: block; width: 100%; max-height: 38vh; object-fit: contain; background: #000; }
+  #screenWrap.big #screen { max-height: 62vh; }
+  #screenState {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 13px; background: #0b0d11; text-align: center; padding: 16px;
+  }
+  #screenTag {
+    position: absolute; left: 8px; top: 8px; font-size: 11px; color: #cbd3e1;
+    background: rgba(0,0,0,.55); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px;
+  }
+
+  /* progress */
+  #progress {
+    flex: 0 0 auto; display: none; align-items: center; gap: 8px;
+    padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: var(--muted);
+  }
+  #progress.on { display: flex; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); animation: pulse 1s infinite ease-in-out; flex: 0 0 auto; }
+  @keyframes pulse { 0%,100% { opacity: .25; transform: scale(.85); } 50% { opacity: 1; transform: scale(1); } }
+  #progText { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #stepsBtn { padding: 6px 10px; min-height: 32px; font-size: 12.5px; border-radius: 9px; }
+
+  /* chat */
+  #log {
+    flex: 1 1 auto; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 9px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .msg { max-width: 88%; padding: 11px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; }
+  .ai { align-self: flex-start; background: var(--panel); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+  .ai pre { background: #0b0d11; border: 1px solid var(--line); border-radius: 10px; padding: 10px; overflow-x: auto; margin: 8px 0 0; font-size: 13px; }
+  .ai code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+  .hint { color: var(--muted); font-size: 13.5px; text-align: center; margin-top: 8px; }
+  .err { align-self: stretch; color: var(--bad); font-size: 13.5px; }
+  .tag { align-self: flex-start; font-size: 12px; color: #9fb0c9; border: 1px dashed var(--line); border-radius: 8px; padding: 4px 8px; }
+  .confirm { align-self: stretch; background: #1d1a16; border: 1px solid #4a3a22; border-radius: 14px; padding: 12px; }
+  .confirm p { margin: 0 0 10px; font-size: 14px; }
+  .confirm .row { display: flex; gap: 8px; }
+  .confirm button { flex: 1; }
+  .confirm .allow { background: #3a2a18; border-color: #6b4a22; }
+
+  /* bottom sheets */
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; max-height: 72dvh;
+    background: var(--panel); border-top: 1px solid var(--line);
+    border-radius: 16px 16px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.6);
+    display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom);
+  }
+  .sheet[hidden] { display: none; }
+  .sheet header.sh {
+    display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line);
+  }
+  .sheet header.sh b { flex: 1 1 auto; font-size: 14.5px; }
+  .sheet .body { overflow-y: auto; padding: 10px 14px 16px; font-size: 13px; color: var(--muted); }
+  .srow { padding: 7px 0; border-bottom: 1px solid #20252e; }
+  .srow .st { color: #cbd3e1; font-weight: 600; }
+  .srow .sr { color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .memItem { padding: 9px 0; border-bottom: 1px solid #20252e; }
+  .memItem .mt { color: var(--text); font-weight: 600; font-size: 13px; }
+  .memItem .mm { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  /* form */
+  form {
+    flex: 0 0 auto; display: flex; gap: 8px; align-items: flex-end;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) 12px;
+    border-top: 1px solid var(--line); background: var(--bg);
+  }
+  #q {
+    flex: 1 1 auto; resize: none; max-height: 34vh; min-height: 48px;
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 14px; padding: 13px 14px; font: inherit; font-size: 16px;
+  }
+  #q:focus { outline: none; border-color: #3a4250; }
+  #send { min-width: 84px; background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  #send.stop { background: #7f1d1d; border-color: #7f1d1d; }
+  @media (max-width: 520px) {
+    header { flex-wrap: wrap; row-gap: 8px; }
+    header .brand { flex: 1 0 100%; max-width: none; font-size: 15px; }
+  }
+  @media (min-width: 700px) {
+    #screen { max-height: 46vh; }
+    .msg { max-width: 70%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">Uncensored Agentic Ai</span>
+  <div class="selwrap">
+    <button id="mbtn" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="mlabel">venice-uncensored-1-2</span><span aria-hidden="true">▾</span></button>
+    <div id="menu" class="menu" role="listbox" hidden></div>
+  </div>
+  <button id="new" type="button">New</button>
+  <button id="more" type="button" aria-label="Memory">⋯</button>
+</header>
+
+<div id="screenWrap">
+  <img id="screen" alt="PC screen">
+  <div id="screenState">PC screen load ho rahi hai…</div>
+  <div id="screenTag">PC</div>
+</div>
+
+<div id="progress"><span class="dot"></span><span id="progText">soch raha hai…</span><button id="stepsBtn" type="button">steps</button></div>
+
+<div id="log"><div class="hint">PC par kaam bolo — screen dekh kar, click/type kar ke kar dega.</div></div>
+
+<form id="f">
+  <textarea id="q" rows="1" placeholder="Kya karna hai?" autocomplete="off"></textarea>
+  <button id="send" type="submit">Send</button>
+</form>
+
+<div id="stepsPanel" class="sheet" hidden>
+  <header class="sh"><b>Steps</b><button id="stepsClose" type="button">Band</button></header>
+  <div class="body" id="stepsBody"></div>
+</div>
+
+<div id="memPanel" class="sheet" hidden>
+  <header class="sh"><b>Memory</b><button id="memClose" type="button">Band</button></header>
+  <div class="body" id="memBody"></div>
+</div>
+
+<script>
+(function () {
+  var SECRET = "__SECRET__";
+  var MODELS = __MODELS__;
+  var BASE = '/agentchat/' + SECRET;
+
+  var log = document.getElementById('log');
+  var q = document.getElementById('q');
+  var f = document.getElementById('f');
+  var sendBtn = document.getElementById('send');
+  var mbtn = document.getElementById('mbtn');
+  var mlabel = document.getElementById('mlabel');
+  var menu = document.getElementById('menu');
+  var screenImg = document.getElementById('screen');
+  var screenWrap = document.getElementById('screenWrap');
+  var screenState = document.getElementById('screenState');
+  var progress = document.getElementById('progress');
+  var progText = document.getElementById('progText');
+  var stepsPanel = document.getElementById('stepsPanel');
+  var stepsBody = document.getElementById('stepsBody');
+  var memPanel = document.getElementById('memPanel');
+  var memBody = document.getElementById('memBody');
+
+  var sid = localStorage.getItem('ag_sid');
+  if (!sid) { sid = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('ag_sid', sid); }
+
+  var DEFAULT_MODEL = (function () {
+    for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === 'venice-uncensored-1-2') return MODELS[i].id;
+    return MODELS[0].id;
+  })();
+  var storedModel = localStorage.getItem('ag_model');
+  if (!storedModel || /^claude/i.test(storedModel) || !MODELS.some(function (m) { return m.id === storedModel; })) {
+    storedModel = DEFAULT_MODEL;
+    localStorage.setItem('ag_model', DEFAULT_MODEL);
+  }
+  var curModel = storedModel;
+
+  var busy = false;
+  var ctrl = null;
+  var stepRows = [];
+  var queued = null;
+
+  function labelOf(id) { for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === id) return MODELS[i].label; return id; }
+  mlabel.textContent = labelOf(curModel);
+
+  function renderMenu() {
+    menu.innerHTML = '';
+    MODELS.forEach(function (m) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'row' + (m.id === curModel ? ' active' : '');
+      var t = document.createElement('span'); t.textContent = m.label;
+      var k = document.createElement('span'); k.className = 'tick'; k.textContent = m.id === curModel ? '✓' : '';
+      b.appendChild(t); b.appendChild(k);
+      b.addEventListener('click', function () { curModel = m.id; localStorage.setItem('ag_model', m.id); mlabel.textContent = labelOf(m.id); renderMenu(); menu.hidden = true; });
+      menu.appendChild(b);
+    });
+  }
+  mbtn.addEventListener('click', function (e) { e.stopPropagation(); renderMenu(); menu.hidden = !menu.hidden; });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target) && !mbtn.contains(e.target)) menu.hidden = true; });
+
+  /* ---------- PC screen (server proxy -> bridge /shot) ---------- */
+  var screenUrl = null, screenTimer = null, screenFails = 0;
+  var pcOnline = true;
+  function tickPc() {
+    fetch(BASE + '/api/pcstatus', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var on = !!(j && j.online);
+      if (on !== pcOnline) { pcOnline = on; if (on) tickScreen(); }
+      if (!on) { screenState.style.display = 'flex'; screenState.textContent = 'PC off — hands off. Chat phir bhi chalti hai.'; }
+    }).catch(function () {});
+    setTimeout(tickPc, 15000);
+  }
+  function tickScreen() {
+    clearTimeout(screenTimer);
+    if (!pcOnline) { screenTimer = setTimeout(tickScreen, 2000); return; }
+    if (document.hidden) { screenTimer = setTimeout(tickScreen, 2000); return; }
+    fetch(BASE + '/api/screen?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+      .then(function (b) {
+        var u = URL.createObjectURL(b);
+        screenImg.src = u;
+        if (screenUrl) URL.revokeObjectURL(screenUrl);
+        screenUrl = u;
+        if (pcOnline) screenState.style.display = 'none';
+        screenFails = 0;
+      })
+      .catch(function () {
+        screenFails++;
+        if (screenFails >= 2) { screenState.style.display = 'flex'; screenState.textContent = 'PC off — hands off. Chat phir bhi chalti hai.'; }
+      })
+      .then(function () { screenTimer = setTimeout(tickScreen, 2000); });
+  }
+  screenWrap.addEventListener('click', function () { screenWrap.classList.toggle('big'); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tickScreen(); });
+  tickPc();
+  tickScreen();
+
+  /* ---------- short progress line ---------- */
+  var LABELS = {
+    screen: 'screen dekh raha hoon', launch: 'app khol raha hoon', type: 'likh raha hoon',
+    key: 'key daba raha hoon', click: 'click kar raha hoon', clicktext: 'screen par click',
+    focus: 'window focus', window: 'window', scroll: 'scroll', clipboard: 'clipboard',
+    open: 'browser khol raha hoon', wait: 'ruka hua hoon', fs: 'file kaam', exec: 'command',
+    finish: 'ho gaya', web_task: 'website par kaam'
+  };
+  function stepLine(tool, args) {
+    var a = String(args || '').replace(/^"|"$/g, '').slice(0, 40);
+    if (tool === 'launch') return 'khol raha hoon' + (a ? ': ' + a : '');
+    if (tool === 'type') return 'likh raha hoon';
+    if (tool === 'screen') return 'screen dekh raha hoon';
+    if (tool === 'clicktext') return 'click: ' + a;
+    if (tool === 'key') return 'key: ' + a;
+    if (tool === 'fs') return 'file: ' + a;
+    if (tool === 'exec') return 'command: ' + a;
+    return (LABELS[tool] || tool) + (a ? ' ' + a : '');
+  }
+  function showProgress(text) { progText.textContent = text; progress.classList.add('on'); }
+  function hideProgress() { progress.classList.remove('on'); }
+
+  function renderSteps() {
+    stepsBody.innerHTML = '';
+    if (!stepRows.length) { stepsBody.innerHTML = '<div class="hint">Abhi koi step nahi.</div>'; return; }
+    stepRows.forEach(function (s) {
+      var d = document.createElement('div');
+      d.className = 'srow';
+      var t = document.createElement('div'); t.className = 'st';
+      t.textContent = s.n + '. ' + s.tool + (s.args ? ' ' + s.args : '');
+      var r = document.createElement('div'); r.className = 'sr';
+      r.textContent = (s.ok === false ? '✖ ' : s.ok === true ? '✔ ' : '… ') + String(s.result || s.thought || '').slice(0, 260);
+      d.appendChild(t); d.appendChild(r);
+      stepsBody.appendChild(d);
+    });
+  }
+  document.getElementById('stepsBtn').addEventListener('click', function () { renderSteps(); stepsPanel.hidden = false; });
+  document.getElementById('stepsClose').addEventListener('click', function () { stepsPanel.hidden = true; });
+  document.getElementById('memClose').addEventListener('click', function () { memPanel.hidden = true; });
+
+  /* ---------- chat bubbles ---------- */
+  function bubble(cls, text) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + cls;
+    if (text) d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  function renderInline(el, text) {
+    var bits = text.split(/(\*\*[^*]+\*\*|`[^`\n]+`)/g);
+    bits.forEach(function (p) {
+      if (!p) return;
+      if (p.length > 4 && p.indexOf('**') === 0 && p.lastIndexOf('**') === p.length - 2) {
+        var b = document.createElement('strong'); b.textContent = p.slice(2, -2); el.appendChild(b);
+      } else if (p.length > 2 && p.charAt(0) === '`' && p.charAt(p.length - 1) === '`') {
+        var c = document.createElement('code'); c.textContent = p.slice(1, -1); el.appendChild(c);
+      } else {
+        el.appendChild(document.createTextNode(p));
+      }
+    });
+  }
+  function render(el, text) {
+    var parts = String(text || '').split(/```/);
+    el.innerHTML = '';
+    parts.forEach(function (p, i) {
+      if (i % 2 === 1) {
+        var pre = document.createElement('pre');
+        var code = document.createElement('code');
+        code.textContent = p.replace(/^[a-zA-Z0-9_-]*\n/, '').replace(/\n$/, '');
+        pre.appendChild(code);
+        el.appendChild(pre);
+      } else if (p) {
+        renderInline(el, p);
+      }
+    });
+  }
+  function grow() { q.style.height = 'auto'; q.style.height = Math.min(q.scrollHeight, window.innerHeight * 0.34) + 'px'; }
+  q.addEventListener('input', grow);
+
+  function askConfirm(payload) {
+    return new Promise(function (resolve) {
+      var card = document.createElement('div');
+      card.className = 'confirm';
+      var p = document.createElement('p');
+      p.textContent = '⚠️ Ye kaam khatarnak ho sakta hai: ' + payload.summary + ' — aage badhein?';
+      var row = document.createElement('div');
+      row.className = 'row';
+      var no = document.createElement('button'); no.type = 'button'; no.textContent = 'Nahi';
+      var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'allow'; yes.textContent = 'Haan';
+      row.appendChild(no); row.appendChild(yes);
+      card.appendChild(p); card.appendChild(row);
+      log.appendChild(card);
+      log.scrollTop = log.scrollHeight;
+      function done(allow) {
+        card.remove();
+        fetch(BASE + '/api/confirm', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sid: sid, id: payload.id, allow: allow }) }).catch(function () {});
+        resolve(allow);
+      }
+      yes.addEventListener('click', function () { done(true); });
+      no.addEventListener('click', function () { done(false); });
+    });
+  }
+
+  document.getElementById('new').addEventListener('click', function () {
+    if (busy) return;
+    fetch(BASE + '/api/reset?sid=' + encodeURIComponent(sid), { method: 'POST' }).catch(function () {});
+    log.innerHTML = '<div class="hint">Nayi baat-cheet. Kya karna hai?</div>';
+    stepRows = []; hideProgress(); q.value = ''; grow(); q.focus();
+  });
+
+  sendBtn.addEventListener('click', function (e) {
+    if (busy) {
+      e.preventDefault();
+      if (ctrl) ctrl.abort();
+      fetch(BASE + '/api/stop?sid=' + encodeURIComponent(sid), { method: 'POST' }).catch(function () {});
+      return;
+    }
+  });
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var task = q.value.trim();
+    if (!task) return;
+    if (busy) {
+      queued = task;
+      q.value = ''; grow();
+      var qt = document.createElement('div'); qt.className = 'tag'; qt.textContent = 'line me laga diya — pehla kaam khatam hote hi bhej dunga';
+      log.appendChild(qt); log.scrollTop = log.scrollHeight;
+      return;
+    }
+    submitTask(task);
+  });
+
+  function submitTask(task) {
+    busy = true; sendBtn.textContent = 'Stop'; sendBtn.classList.add('stop');
+    var hint = log.querySelector('.hint'); if (hint) hint.remove();
+    bubble('me', task);
+    q.value = ''; grow();
+    stepRows = [];
+    showProgress('soch raha hai…');
+    var ai = bubble('ai', '');
+    var answer = '';
+    ctrl = new AbortController();
+
+    function flushAnswer() {
+      if (!answer) return;
+      ai.classList.remove('dots');
+      render(ai, answer);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    fetch(BASE + '/api/run', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ sid: sid, model: curModel, task: task, mode: 'agent' }),
+      signal: ctrl.signal
+    }).then(function (r) {
+      if (!r.ok || !r.body) {
+        return r.text().then(function (t) {
+          var m = 'Error ' + r.status;
+          try { var j = JSON.parse(t); m = (j.error && j.error.message) || m; } catch (x) {}
+          hideProgress();
+          var e = document.createElement('div'); e.className = 'err'; e.textContent = '⚠️ ' + m; log.appendChild(e);
+        });
+      }
+      var reader = r.body.getReader();
+      var dec = new TextDecoder();
+      var buf = '';
+      function handle(ev) {
+        if (ev.type === 'step') {
+          stepRows.push({ n: ev.n, tool: ev.tool, args: ev.args, thought: ev.thought, result: '', ok: null });
+          showProgress(stepLine(ev.tool, ev.args));
+        } else if (ev.type === 'result') {
+          var row = stepRows.filter(function (s) { return s.n === ev.n; })[0];
+          if (row) { row.result = ev.text; row.ok = ev.ok; }
+          if (!ev.ok) progText.textContent = 'step fail — aage badh raha hoon';
+        } else if (ev.type === 'confirm') {
+          askConfirm(ev);
+        } else if (ev.type === 'memory') {
+          var tg = document.createElement('div');
+          tg.className = 'tag';
+          tg.textContent = '🧠 ' + ev.count + ' pichhla kaam yaad aaya';
+          log.appendChild(tg);
+          log.scrollTop = log.scrollHeight;
+        } else if (ev.type === 'text') {
+          answer += ev.text;
+          hideProgress();
+          flushAnswer();
+        } else if (ev.type === 'note') {
+          var nd = document.createElement('div'); nd.className = 'tag'; nd.textContent = ev.text;
+          log.appendChild(nd); log.scrollTop = log.scrollHeight;
+        } else if (ev.type === 'error') {
+          hideProgress();
+          var er = document.createElement('div'); er.className = 'err'; er.textContent = '⚠️ ' + ev.message;
+          log.appendChild(er); log.scrollTop = log.scrollHeight;
+        }
+      }
+      function pump() {
+        return reader.read().then(function (res) {
+          if (res.done) return;
+          buf += dec.decode(res.value, { stream: true });
+          var idx;
+          while ((idx = buf.indexOf('\n\n')) !== -1) {
+            var raw = buf.slice(0, idx); buf = buf.slice(idx + 2);
+            var line = raw.split('\n').filter(function (l) { return l.indexOf('data:') === 0; })[0];
+            if (!line) continue;
+            try { handle(JSON.parse(line.slice(5).trim())); } catch (x) {}
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function (err) {
+      hideProgress();
+      if (err && err.name === 'AbortError') {
+        if (!answer) { ai.textContent = '⏹ Ruk gaya.'; }
+      } else {
+        var e = document.createElement('div'); e.className = 'err';
+        e.textContent = '⚠️ ' + (err && err.message ? err.message : 'network error');
+        log.appendChild(e);
+      }
+    }).then(function () {
+      busy = false; sendBtn.textContent = 'Send'; sendBtn.classList.remove('stop'); ctrl = null;
+      hideProgress();
+      if (!answer && ai.textContent === '') { ai.remove(); }
+      if (stepRows.length) {
+        var sb = document.createElement('button');
+        sb.type = 'button'; sb.className = 'tag'; sb.textContent = 'steps (' + stepRows.length + ')';
+        sb.addEventListener('click', function () { renderSteps(); stepsPanel.hidden = false; });
+        log.appendChild(sb);
+      }
+      log.scrollTop = log.scrollHeight;
+      if (queued) { var nx = queued; queued = null; submitTask(nx); }
+    });
+  }
+
+  /* ---------- memory sheet ---------- */
+  function fmtTs(iso) {
+    try { return new Date(iso).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }); }
+    catch (e) { return String(iso || ''); }
+  }
+  function memList() {
+    memBody.innerHTML = '<div class="hint">load ho raha hai…</div>';
+    fetch(BASE + '/api/memory/recent?limit=25', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      memBody.innerHTML = '';
+      var head = document.createElement('div');
+      head.className = 'mm';
+      head.textContent = ((j.stats && j.stats.runs) || 0) + ' run · ' + ((j.stats && j.stats.steps) || 0) + ' step saved';
+      memBody.appendChild(head);
+      (j.runs || []).forEach(function (run) {
+        var it = document.createElement('div'); it.className = 'memItem';
+        var mt = document.createElement('div'); mt.className = 'mt';
+        mt.textContent = (run.ok ? '✔ ' : '✖ ') + String(run.task || '').slice(0, 110);
+        var mm = document.createElement('div'); mm.className = 'mm';
+        mm.textContent = fmtTs(run.started_at) + ' · ' + run.steps + ' step · ' + (run.model || '');
+        it.appendChild(mt); it.appendChild(mm);
+        it.addEventListener('click', function () { memRun(run.id); });
+        memBody.appendChild(it);
+      });
+      if (!(j.runs || []).length) memBody.innerHTML += '<div class="hint">Abhi koi run save nahi hua.</div>';
+    }).catch(function () { memBody.innerHTML = '<div class="err">⚠️ memory load nahi hui</div>'; });
+  }
+  function memRun(id) {
+    memBody.innerHTML = '<div class="hint">load ho raha hai…</div>';
+    fetch(BASE + '/api/memory/run?id=' + encodeURIComponent(id), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      memBody.innerHTML = '';
+      var head = document.createElement('div'); head.className = 'mt';
+      head.textContent = 'Run #' + j.run.id + ' · ' + fmtTs(j.run.started_at) + ' · ' + (j.run.ok ? 'pura hua' : 'pura nahi hua');
+      var t = document.createElement('div'); t.className = 'mm'; t.textContent = j.run.task;
+      var back = document.createElement('button'); back.type = 'button'; back.textContent = '← wapas'; back.style.marginTop = '10px';
+      back.addEventListener('click', memList);
+      memBody.appendChild(head); memBody.appendChild(t);
+      (j.steps || []).forEach(function (s) {
+        var d = document.createElement('div'); d.className = 'srow';
+        var st = document.createElement('div'); st.className = 'st';
+        st.textContent = s.n + '. ' + s.tool + (s.args ? ' ' + s.args : '');
+        var sr = document.createElement('div'); sr.className = 'sr';
+        sr.textContent = (s.ok === false ? '✖ ' : '✔ ') + String(s.result || '').slice(0, 220);
+        d.appendChild(st); d.appendChild(sr);
+        memBody.appendChild(d);
+      });
+      memBody.appendChild(back);
+    }).catch(function () { memBody.innerHTML = '<div class="err">⚠️ run load nahi hua</div>'; });
+  }
+  document.getElementById('more').addEventListener('click', function () { memPanel.hidden = false; memList(); });
+
+  /* ---------- history ---------- */
+  function loadHistory() {
+    fetch(BASE + '/api/history?sid=' + encodeURIComponent(sid), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.messages || !j.messages.length) return;
+      log.innerHTML = '';
+      j.messages.forEach(function (m) {
+        if (m.role === 'user') { bubble('me', m.content); }
+        else { var b = bubble('ai', ''); render(b, m.content || ''); }
+      });
+      log.scrollTop = log.scrollHeight;
+    }).catch(function () {});
+  }
+  loadHistory();
+})();
+</script>
+</body>
+</html>
