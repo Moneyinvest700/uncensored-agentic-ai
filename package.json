@@ -1,0 +1,11 @@
+{
+  "name": "ak-agentchat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ai Kapoor (/ak) agentchat - chat page + PC bridge hands",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
