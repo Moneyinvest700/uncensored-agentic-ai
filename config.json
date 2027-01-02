@@ -1,45 +1,23 @@
 {
-  "veniceBase": "http://127.0.0.1:8797/v1",
+  "veniceBase": "https://k7x2m.187-127-132-18.sslip.io/v1",
   "veniceKeyFile": "/opt/venice-gateway/api_key.txt",
   "bridgeBase": "https://desktop-ma7a981.taild18283.ts.net",
   "bridgeTokenFile": "/root/.bridge_token",
   "maxSteps": 12,
   "models": [
     {
-      "id": "venice-uncensored-1-2",
-      "label": "Venice Uncensored 1.2",
+      "id": "astra-6.3",
+      "label": "Astra 6.3 (gateway)",
       "brain": "venice"
     },
     {
-      "id": "aegis-operator",
-      "label": "Aegis Operator (own risk)",
-      "brain": "venice",
-      "promptFile": "minds/aegis_operator.txt",
-      "sendModel": "venice-uncensored-1-2"
+      "id": "gemini-3-flash-preview",
+      "label": "Gemini 3 Flash Preview (gateway)",
+      "brain": "venice"
     },
     {
-      "id": "claude-opus-5-6",
-      "label": "Claude Opus 5.6 (censored)",
-      "brain": "claude"
-    },
-    {
-      "id": "deepseek/deepseek-v4-1-flash-uncensored",
-      "label": "DeepSeek V4.1 Flash Uncensored (TrustedRouter)",
-      "brain": "trustedrouter"
-    },
-    {
-      "id": "claude-fable-5-2",
-      "label": "Claude Fable 5.2 (censored)",
-      "brain": "claude"
-    },
-    {
-      "id": "claude-sonnet-5-6",
-      "label": "Claude Sonnet 5.6 (censored)",
-      "brain": "claude"
-    },
-    {
-      "id": "deepseek-v4-1-flash-uncensored",
-      "label": "DeepSeek V4.1 Flash Uncensored",
+      "id": "gpt-oss-120b",
+      "label": "GPT-OSS 120B (gateway)",
       "brain": "venice"
     }
   ],
@@ -126,7 +104,7 @@
       "keyFile": "/opt/claude-web/apikey.txt"
     },
     "venice": {
-      "base": "http://127.0.0.1:8797/v1",
+      "base": "https://k7x2m.187-127-132-18.sslip.io/v1",
       "keyFile": "/opt/venice-gateway/api_key.txt"
     },
     "trustedrouter": {
@@ -136,11 +114,11 @@
   },
   "fallback": {
     "enabled": true,
-    "model": "deepseek/deepseek-v4-1-flash-uncensored"
+    "model": "gemini-3-flash-preview"
   },
   "veniceEnabled": true,
   "apiBrainsEnabled": false,
-  "defaultModel": "venice-uncensored-1-2",
+  "defaultModel": "astra-6.3",
   "name": "Uncensored Agentic Ai",
   "version": "1.0",
   "systemPromptFile": "/opt/agentchat/system_prompt.txt"
